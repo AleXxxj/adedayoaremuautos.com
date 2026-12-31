@@ -8,6 +8,22 @@
     {
       "path": "/api/cron/rental-reminders",
       "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/new-year",
+      "schedule": "0 23 31 12 *"
+    },
+    {
+      "path": "/api/cron/new-year",
+      "schedule": "10 23 31 12 *"
+    },
+    {
+      "path": "/api/cron/new-year",
+      "schedule": "0 5 1 1 *"
+    },
+    {
+      "path": "/api/cron/new-year",
+      "schedule": "10 5 1 1 *"
     }
   ]
 }
