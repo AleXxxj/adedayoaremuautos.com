@@ -55,5 +55,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  console.log(`[cron] weekly-digest ran: ${JSON.stringify(results)}`);
   return NextResponse.json({ ok: true, results });
 }

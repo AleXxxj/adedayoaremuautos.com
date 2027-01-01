@@ -1,11 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { greetingCheck, runNewYear } from "@/lib/campaign/newYear";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
 
-/** Locked to the scheduler, the same way the weekly digest is. */
+/** Locked to the scheduler, the same way the other scheduled jobs are. */
 function authorised(request: NextRequest): boolean {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret) return false;
@@ -15,15 +13,15 @@ function authorised(request: NextRequest): boolean {
 }
 
 /**
- * The one-time New Year greeting. See src/lib/campaign/newYear.ts.
+ * Proof that the scheduler is running. It writes one log line and does
+ * nothing else.
  *
- * `?check=1` reports what is ready and how many it would reach, and sends
- * nothing.
+ * A scheduled job that never starts leaves no error behind: on January 1, 2027
+ * every job showed as Active and none of them ran. If these lines stop, the
+ * rental reminders and the weekly digest have stopped too.
  */
 export async function GET(request: NextRequest) {
   if (!authorised(request)) return NextResponse.json({ ok: false }, { status: 401 });
-  if (request.nextUrl.searchParams.has("check")) {
-    return NextResponse.json({ ok: true, check: await greetingCheck() });
-  }
-  return NextResponse.json({ ok: true, result: await runNewYear(new Date()) });
+  console.log(`[cron] heartbeat, called by ${request.headers.get("user-agent") ?? "unknown"}`);
+  return NextResponse.json({ ok: true });
 }

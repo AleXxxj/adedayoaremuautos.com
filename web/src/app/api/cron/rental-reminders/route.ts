@@ -32,6 +32,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
   if (!extensionsEnabled()) {
+    console.log("[cron] rental-reminders ran: switched off");
     return NextResponse.json({ ok: true, skipped: "RENTAL_EXTENSIONS_ENABLED is off" });
   }
 
@@ -72,5 +73,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  console.log(`[cron] rental-reminders ran: ${JSON.stringify(results)}`);
   return NextResponse.json({ ok: true, results });
 }
