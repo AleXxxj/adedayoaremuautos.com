@@ -26,8 +26,14 @@ import { NextResponse, type NextRequest } from "next/server";
  *
  * Preview deployments are never redirected: each has its own hostname, and
  * sending them to production would make it impossible to review a branch.
+ *
+ * Scheduled jobs are never redirected either. Vercel calls them on the
+ * vercel.app address and does not follow redirects, so a 308 here counts as a
+ * finished run: the job never starts and nothing is logged. Each job still
+ * checks CRON_SECRET itself.
  */
 function canonicalRedirect(request: NextRequest): NextResponse | null {
+  if (request.nextUrl.pathname.startsWith("/api/cron/")) return null;
   if (process.env.CANONICAL_HOST_REDIRECT !== "1") return null;
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") return null;
 

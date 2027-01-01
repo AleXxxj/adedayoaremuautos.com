@@ -16,8 +16,8 @@ function authorised(request: NextRequest): boolean {
  * Proof that the scheduler is running. It writes one log line and does
  * nothing else.
  *
- * A scheduled job that never starts leaves no error behind: on January 1, 2027
- * every job showed as Active and none of them ran. If these lines stop, the
+ * A scheduled job that never starts leaves no error behind: until January 2027
+ * every job showed as Active while a redirect in proxy.ts stopped all of them. If these lines stop, the
  * rental reminders and the weekly digest have stopped too.
  */
 export async function GET(request: NextRequest) {
